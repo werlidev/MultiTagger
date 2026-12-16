@@ -2,51 +2,9 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="MultiTagger: Tag it. Caption it. Keep it. Locally.">
 </p>
 
-Built MultiTagger because tagging a folder of images should not mean uploading it to five different websites. It is a Windows desktop app that runs local models: taggers, a captioner, a caption grounder, two clothing parsers, an upscaler, and a reader for whatever metadata a generator baked into the file.
+A desktop app that runs local models: taggers, a captioner, a caption grounder, two clothing parsers, an upscaler, and a reader for whatever metadata a generator baked into the file. There'll be more features in the future.
 
-The models download from Hugging Face the first time a tab needs them and stay in `models\` after that. Images, captions, tags, and boxes live in your own folders. No account, no telemetry.
-
-## One window, nine tabs
-
-Every model tab shares the same layout: a gallery (Add images, Paste, Link, Clear), a result area, and a bottom bar with Save zip, Folder, and one big run button. The button's label changes with the tab: Start on PixAI and WD, Caption on Caption, Ground all on Grounding, Segment all on Clothes, and Upscale all on Upscale. Add up to 40 images, or a short video (it gets split into up to 30 frames, one per second). Pick a model and press the button. Progress, Stop, and per-image warnings sit in the bottom bar, and each run lands in `outputs\<tab>-<timestamp>\` with a copy of the source image, its text sidecars, and a zip. Tagging, Clothes, and Upscale runs add a detailed JSON. Save zip packs the whole run into one file.
-
-### PixAI
-
-![PixAI tab after tagging four anime images: the gallery on the left, rating bars and categorized tags on the right](assets/readme/pixai.webp)
-
-PixAI Tagger v1.0 splits its output into general, character, copyright, style, meta, and IP detection, each in its own box. v0.9 is the simpler model: general, character, and IP detection. General and character tags get separate thresholds either way. That matters more than it sounds: you want the character's name without forty low-confidence tags riding along. Create a prompt turns the combined tags into a prompt in the style you picked, using the same Qwen model the Caption tab uses.
-
-### WD
-
-Twelve WD models live on this tab: SmilingWolf's v2 and v3 families plus deepghs' IdolSankaku EVA02 and SwinV2 taggers. Each one can return a plain tag string, a categorized list, or both. There is room for a second model, MCut thresholds if you would rather let the scores pick the cut, prepend and append fields, and a switch for keeping characters in their own field or merging them into the string.
-
-### Caption
-
-The captioner is Qwen3.5 0.8B Picture Captioner, in two fine-tunes. Pick a prompt category (detailed caption, short caption, alt text, Stable Diffusion prompt, product description, OCR and text, and about twenty more), add a free-form request when the category is too broad, and set temperature and output length. It runs on the GPU when there is room and on the CPU when there is not.
-
-### Grounding
-
-Ostris Caption Grounding 2B reads an image and a caption together and answers with a box for every phrase it can point at. The app draws each box with its label and colors the matching words in the caption, so you can see which part of the picture "a green dress" or "long brown hair" refers to. Hover a word to light up its box, or hover a box to light up its words. Boxes and Labels toggle independently, edits to the caption can be grounded again, and the Qwen captioner can write a fresh caption first if you do not have one.
-
-### Clothes
-
-Two SegFormer human parsers split a photo into categories. Tick the ones you want to keep and everything else goes transparent, or lands on white, black, or green. The viewer switches between cut-out, mask, and a colored overlay, and the chips under the image name each category with its share of the photo. Changing the ticks after a run re-renders from the saved label map without running the network again. Both parsers are trained on human photos, so anime makes them guess.
-
-### Upscale
-
-Kandinsky ImageSR 2.0, Q8_0 GGUF, at ×1, ×2, or ×4. No prompt, no text encoder, one pass. Presets cover faithful, balanced, portrait, text safe, texture, and max, with controls for creativity, detail polish, tile overlap, output format, and a maximum side of up to 8192 px. Big images are processed in overlapping tiles. In the Studio view you get a before/after Compare slider; the Workflow tab lays the same run out as a node graph (Source, Recipe, Kandinsky ImageSR, Result) you can rearrange and run from. This one needs an NVIDIA GPU with CUDA; there is no CPU path for it.
-
-### Metadata
-
-No model and no download here. Metadata reads PNG and WebP files and shows what the generator left inside: ComfyUI canvas graphs and API prompts, A1111 parameters, NovelAI comments, InvokeAI metadata. You get the checkpoint and base models, LoRAs with their weights (active ones only, if you like), sampling settings, both prompts, and every node in the graph, filterable by id, class, title, or group. Save .json hands you the full canvas graph to load straight back into ComfyUI.
-
-### History
-
-Every finished run shows up in History as an image card. Search across file names, tags, and captions, filter by tab, and pick a result to read its output or copy its tags. Save image, Save zip, and Folder are one click away. History only reads `outputs\`, so nothing you click on this tab can change an old run.
-
-### Settings
-
-Settings is where the app stops looking like mine. There are twenty color themes plus a custom hex or RGB picker, light, dark, and system modes, a wallpaper with fit, blur, dim, and optional accent sampling, panel and tab transparency, a custom UI font, and a page animation (or reduced motion). Panels can be moved, resized, pinned, and collapsed. Tabs can be dragged between the main sidebar and the right rail, and you can choose which tab opens on start or reload. The local server section turns on browser and phone access, with a checkbox for opening the browser automatically.
+The models download from Hugging Face the first time a tab needs them and stay in `models\` after that. Images, captions, tags, and boxes live in your own folders. Locally.
 
 ## Every tab at a glance
 
@@ -61,6 +19,14 @@ Settings is where the app stops looking like mine. There are twenty color themes
 | **Metadata** | Reads ComfyUI, A1111, NovelAI, and InvokeAI metadata, no model needed | none |
 | **History** | Read-only browser for every image in previous runs | none |
 | **Settings** | Themes, layout, wallpaper, fonts, motion, default tab, local server | none |
+---
+* `PixAI Tagger v1.0`, `SmilingWolf`'s v2 and v3 families plus deepghs' `IdolSankaku EVA02` and `SwinV2` taggers. 
+* Caption with `Qwen3.5 0.8B Picture Captioner`, in two fine-tunes. 
+* **Grounding** uses Ostris Caption Grounding 2B reads an image and a caption together and answers with a box for every phrase it can point at. It can use two SegFormer human parsers split a photo into categories. Tick the ones you want to keep and everything else goes transparent, or lands on white, black, or green.
+* Can use `Kandinsky ImageSR 2.0`, **Q8_0 GGUF**, at ×1, ×2, or ×4. No prompt, no text encoder, one pass. Presets cover **faithful**, **balanced*, **portrait**, **text safe**, **texture**, and **max*, with controls for creativity, detail polish, tile overlap, output format, and a maximum side of up to 8192 px. Big images are processed in overlapping tiles. This one needs an NVIDIA GPU with CUDA.
+* **Metadata** reads PNG and WebP files and shows what the generator left inside: ComfyUI canvas graphs and API prompts, A1111 parameters, NovelAI comments, InvokeAI metadata...
+* Every finished run shows up in **History** as an image card. Search across file names, tags, and captions, filter by tab, and pick a result to read its output or copy its tags. Save image, Save zip, and Folder are one click away.
+* **Settings** are settings. You can use use it to set a color for the entire app + background image. There are many useful features there.
 
 ## What you need
 
@@ -113,22 +79,6 @@ The build is onedir on purpose. Model weights are not baked into the executable;
 
 The exe is unsigned, so SmartScreen may complain about a build you downloaded from a stranger. Fair enough. Build it yourself if that bothers you. The PyInstaller window has no console, so run `MultiTagger.exe --check` for a GPU report and read `.settings\logs\` when something fails at startup.
 
-## First run and model downloads
-
-Nothing is fetched when the window opens. A tab downloads its model the first time you press Start, and the progress bar names the file that is moving. After that the files stay in `models\<kind>\`.
-
-The first upscale takes the longest: the Q8_0 transformer is 4.2 GB, plus the FLUX.1 VAE. Captioning pulls the 0.8B captioner, and the prompt buttons on the PixAI and WD tabs use that same captioner, so they trigger the same download. Grounding pulls the 2B checkpoint. Taggers and clothing parsers are much smaller.
-
-If a download dies halfway, delete the half-written folder under `models\` and run the tab again. The app keeps plain weights in `models\` (with a small Hugging Face cache folder beside them), so they are easy to find and move. A proxy or VPN can also break Hugging Face downloads; the log names the file that failed.
-
-## GPU and memory
-
-The app prefers CUDA. Without it, it runs on the CPU, which is fine for a few tagger images and not much fun for anything else.
-
-Grounding has a precision selector: Auto, FP16 on the GPU, FP16 split with the CPU, and CPU only. Auto looks at free VRAM and picks one. On a small card, the split option keeps part of the model on the CPU instead of failing with an out-of-memory error. Captioning also unloads its model before grounding takes over when you tick "Write a fresh caption first".
-
-The upscaler tiles large images to keep peak memory down, but it still has to hold a 4.2 GB transformer on the card. More VRAM means fewer compromises. The memory note under the Recipe panel tells you what the app sees on your GPU.
-
 ## Command line
 
 The same flags work for `python app.py` and `MultiTagger.exe`.
@@ -179,14 +129,6 @@ Everything writable stays beside the app. Move the folder and your models, outpu
 
 **Paths are too long on Windows.** Keep the app in a short folder such as `C:\AI\MultiTagger`. Windows still has a 260-character default path limit unless long paths are enabled.
 
-## Privacy
-
-No telemetry, no analytics, no account. The app talks to Hugging Face to download models and to whatever image URLs you paste into the Link dialog. Everything else stays on your machine.
-
 ## License & Credits
 
-See [LICENSE](LICENSE).
-
-The models do the real work, and they were built by other people. Every model, library, font, and tool behind the app is listed in [CREDITS.md](CREDITS.md).
-
-The [LICENSE](LICENSE) covers the app code, not the weights. Each model has its own license on its model card; check it before using outputs commercially.
+See [LICENSE](LICENSE). The models do the real work, and they were built by other people. Every model, library, font, and tool behind the app is listed in [CREDITS.md](CREDITS.md). The [LICENSE](LICENSE) covers the app code, not the weights. Each model has its own license on its model card; check it before using outputs commercially.
