@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-color="violet-red" data-tabs="vertical">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self';">
+  <title>MultiTagger</title>
+  <style id="custom-font"></style>
+  <script src="theme-init.js"></script>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="tagger.css">
+  <link rel="stylesheet" href="upscale.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<div id="wallpaper" class="wallpaper" aria-hidden="true"><div class="wallpaper-image" id="wallpaper-image"></div><div class="wallpaper-dim" id="wallpaper-shade"></div></div>
+<svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12l7.5 7.5v6A2.5 2.5 0 0 1 17 20H6.5A2.5 2.5 0 0 1 4 17.5v-11Z"/><path d="M8 4v6.5L11 13l3-2.5V4"/><circle cx="8.2" cy="15.6" r="1.1"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12Z"/><path d="M8 8h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.6 5.2L19 10l-5.4 1.8L12 17l-1.6-5.2L5 10l5.4-1.8L12 3Z"/><path d="M18 15l.6 1.8L20.5 17l-1.9.7L18 19.5l-.6-1.8L15.5 17l1.9-.7L18 15Z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5L3 8l9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 5v14M12 5v14M20 5v14M1 9h6m2 6h6m2-7h6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h11v12H8z"/><path d="M5 16V4h11"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3V6Z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="m4 15 4-4 4 4 3-3 5 5"/><path d="M9 9h.01"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><path d="M3 4h18v13H3V4Zm5 17h8m-4-4v4"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3v2m-1 3h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V5h6v2m-8 0 1 13h8l1-13"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.1.4l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1-.4l-2 2A5 5 0 0 0 12 19.7l1.1-1.1"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-caption" viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4V4Z"/><path d="m7 13 3-3 3 3 2-2 3 3"/><path d="M8 8h.01"/></symbol>
+  <symbol id="i-hf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01M8 14c1.1 1.5 2.4 2.2 4 2.2s2.9-.7 4-2.2"/></symbol>  <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.17c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12v3.14c0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 3v2H6v-2l4-3-1-6Z"/><path d="M12 14v7"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="7" r="1"/><circle cx="15" cy="7" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="17" r="1"/><circle cx="15" cy="17" r="1"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 15v5h5M20 9V4h-5"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M5.5 15a8 8 0 1 0 1.2-8.5L4 10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H13a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-3.3-4-6-9-6Z"/><circle cx="7.5" cy="10" r="1"/><circle cx="10" cy="6.5" r="1"/><circle cx="15" cy="7" r="1"/></symbol>
+  <symbol id="i-panels" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M9 5v14"/><path d="M4 10h16"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><path d="M9 9h6v6H9z"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M9 3 4 6l1.8 4 2.7-1.3V21h7V8.7L18.2 10 20 6l-5-3-1.5 1.5h-3L9 3Z"/></symbol>
+  <symbol id="i-upscale" viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 15v5h5M20 9V4h-5"/><path d="M9 15h6V9H9z"/></symbol>
+  <symbol id="i-workflow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="15" width="6" height="5" rx="1"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M9 6.5h3v3.5M15 12.5h3v2.5"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 3v18M8 9l-3 3 3 3M16 9l3 3-3 3"/></symbol>
+</defs></svg>
+
+<div class="window-bar"><div class="window-drag pywebview-drag-region" aria-hidden="true"><span>MultiTagger</span></div><div class="window-actions">
+  <button type="button" id="toggle-theme" class="theme-toggle" aria-label="Switch to light mode" aria-pressed="true" title="Switch to light mode"><svg class="icon"><use href="#i-sun"/></svg></button>
+  <button type="button" data-window="minimize" aria-label="Minimize window"><svg viewBox="0 0 16 16"><path d="M3 9h10"/></svg></button>
+  <button type="button" data-window="maximize" aria-label="Maximize or restore window"><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></button>
+  <button type="button" data-window="close" aria-label="Close MultiTagger"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></button>
+</div></div>
+
+<div id="app-view" class="app-shell">
+  <div class="tab-strip" id="tab-strip">
+    <div class="brand brand-mini"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span><span class="brand-name">MultiTagger</span></div>
+    <nav id="top-tabs" class="top-tabs" aria-label="Tabs"></nav>
+    <div class="tab-strip-actions">
+      <button type="button" class="icon-button tabbar-toggle" data-toggle-chrome="tabbar" aria-pressed="false" aria-label="Hide tab bar" title="Hide tab bar"><svg class="icon"><use href="#i-up"/></svg></button>
+      <button type="button" class="icon-button find-open" id="find-open" aria-label="Search outputs (Ctrl+F)" title="Search outputs (Ctrl+F)"><svg class="icon"><use href="#i-search"/></svg></button>
+    </div>
+  </div>
+  <aside class="sidebar" id="sidebar-left">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-logo"/></svg></span><span class="brand-name">MultiTagger</span><button type="button" class="icon-button chrome-hide" data-toggle-chrome="left" aria-pressed="false" aria-label="Hide left sidebar" title="Hide left sidebar"><svg class="icon"><use href="#i-left"/></svg></button></div>
+    <nav id="side-tabs" aria-label="Main navigation"></nav>
+    <div class="sidebar-bottom">
+      <button type="button" class="nav-item" id="find-open-side" title="Search outputs (Ctrl+F)"><svg class="icon"><use href="#i-search"/></svg><span>Ctrl F to Search</span></button>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <section id="page-pixai" class="page docked" aria-labelledby="pixai-heading">
+      <div class="work-scroll">
+        <header class="page-header"><div><h1 id="pixai-heading">Does its best!</h1><p class="page-tip" id="pixai-tip" data-default="PixAI v0.9 and v1.0, with IP and style categories."></p></div>
+          <div class="layout-actions"><button type="button" class="button secondary compact layout-reset" data-reset-layout="pixai" title="Reset this layout" aria-label="Reset this layout"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+        </header>
+        <div class="work-grid">
+          <section class="panel" data-panel="pixai-gallery">
+            <div class="panel-head"><h2>Gallery</h2><span id="pixai-count" class="count-label">0 images</span></div>
+            <div class="button-row gallery-actions">
+              <button type="button" class="button secondary compact" id="pixai-add"><svg class="icon"><use href="#i-plus"/></svg><span>Add images</span></button>
+              <button type="button" class="button secondary compact" id="pixai-paste"><span>Paste</span></button>
+              <button type="button" class="button secondary compact" id="pixai-link"><svg class="icon"><use href="#i-link"/></svg><span>Link</span></button>
+              <button type="button" class="button secondary compact" id="pixai-clear"><svg class="icon"><use href="#i-trash"/></svg><span>Clear</span></button>
+            </div>
+            <div id="pixai-gallery" class="gallery"></div>
+            <p id="pixai-empty" class="empty-note">Add images, or a short video. Up to 40 at a time.</p>
+          </section>
+          <section class="panel" data-panel="pixai-rating"><h2>Rating</h2><div id="pixai-rating" class="rating"><p class="empty-note">Rating appears here.</p></div></section>
+          <section class="panel" data-panel="pixai-field-general" hidden>
+            <div class="panel-head"><h2>General tags</h2><button type="button" class="panel-copy" data-copy="pixai-field-general" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="pixai-field-general" rows="4" readonly placeholder="General tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="pixai-field-combined" hidden>
+            <div class="panel-head"><h2>Combined tags</h2><button type="button" class="panel-copy" data-copy="pixai-field-combined" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="pixai-field-combined" rows="6" readonly placeholder="Combined tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="pixai-field-character" hidden>
+            <div class="panel-head"><h2>Character tags</h2><button type="button" class="panel-copy" data-copy="pixai-field-character" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="pixai-field-character" rows="3" readonly placeholder="Character tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="pixai-field-copyright" hidden>
+            <div class="panel-head"><h2>Copyright / IP</h2><button type="button" class="panel-copy" data-copy="pixai-field-copyright" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="pixai-field-copyright" rows="3" readonly placeholder="Copyright and IP tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="pixai-field-ips" hidden>
+            <div class="panel-head"><h2>IPS detection</h2><button type="button" class="panel-copy" data-copy="pixai-field-ips" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="pixai-field-ips" rows="4" readonly placeholder="IP detection appears here."></textarea>
+          </section>
+          <section class="panel" data-panel="pixai-model">
+            <label class="field">Model<select id="pixai-model"></select></label>
+            <p class="microcopy">Some cool models...</p>
+            <label class="field">General tags <span id="pixai-general-value">0.17</span><input id="pixai-general" type="range" min="0" max="1" step="0.05" value="0.17"></label>
+            <label class="field">Character tags <span id="pixai-character-value">0.27</span><input id="pixai-character" type="range" min="0" max="1" step="0.05" value="0.27"></label>
+          </section>
+          <section class="panel" data-panel="pixai-field-style" hidden>
+            <div class="panel-head"><h2>Style tags</h2><button type="button" class="panel-copy" data-copy="pixai-field-style" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="pixai-field-style" rows="3" readonly placeholder="Style tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="pixai-field-meta" hidden>
+            <div class="panel-head"><h2>Meta tags</h2><button type="button" class="panel-copy" data-copy="pixai-field-meta" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="pixai-field-meta" rows="2" readonly placeholder="Meta tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="pixai-prompt">
+            <div class="panel-head"><h2>Prompt</h2><button type="button" class="panel-copy" data-copy="pixai-prompt" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="pixai-prompt" rows="5" readonly placeholder="Create a prompt from the combined tags."></textarea>
+            <div class="button-row prompt-row"><button type="button" class="button primary compact" id="pixai-prompt-btn">Create a prompt</button></div>
+            <details class="accordion"><summary>Prompt settings</summary><div class="accordion-body">
+              <label class="field">Style<select id="pixai-style"></select></label>
+              <label class="check-item"><input type="checkbox" id="pixai-auto"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Write the prompt after tagging</strong><small>Downloads the prompt model once, if it is not here yet.</small></span></label>
+            </div></details>
+          </section>
+        </div>
+      </div>
+      <div class="playback-dock">
+        <div class="playback-copy"><div class="playback-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><h2 id="pixai-status">Ready when you are.</h2><p id="pixai-status-detail">Add images, then start.</p><div class="progress" id="pixai-progress" hidden><i></i></div></div></div>
+        <div class="button-row">
+          <button type="button" class="button secondary compact" id="pixai-save" disabled><svg class="icon"><use href="#i-download"/></svg><span>Save zip</span></button>
+          <button type="button" class="button secondary compact" id="pixai-folder"><svg class="icon"><use href="#i-folder"/></svg><span>Folder</span></button>
+          <button type="button" class="button secondary compact" id="pixai-stop" hidden>Stop</button>
+          <button type="button" class="button primary playback-button" id="pixai-start"><span class="play-symbol" aria-hidden="true"></span><span>Start</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-tag" class="page docked" aria-labelledby="tag-heading" hidden>
+      <div class="work-scroll">
+        <header class="page-header"><div><h1 id="tag-heading">WD tags the picture.</h1><p class="page-tip" id="tag-tip" data-default="WD models, local files. The model downloads the first time you press Start."></p></div>
+          <div class="layout-actions"><button type="button" class="button secondary compact layout-reset" data-reset-layout="tag" title="Reset this layout" aria-label="Reset this layout"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+        </header>
+        <div class="work-grid">
+          <section class="panel" data-panel="tag-gallery">
+            <div class="panel-head"><h2>Gallery</h2><span id="tag-count" class="count-label">0 images</span></div>
+            <div class="button-row gallery-actions">
+              <button type="button" class="button secondary compact" id="tag-add"><svg class="icon"><use href="#i-plus"/></svg><span>Add images</span></button>
+              <button type="button" class="button secondary compact" id="tag-paste"><span>Paste</span></button>
+              <button type="button" class="button secondary compact" id="tag-link"><svg class="icon"><use href="#i-link"/></svg><span>Link</span></button>
+              <button type="button" class="button secondary compact" id="tag-clear"><svg class="icon"><use href="#i-trash"/></svg><span>Clear</span></button>
+            </div>
+            <div id="tag-gallery" class="gallery" aria-live="polite"></div>
+            <p id="tag-empty" class="empty-note">Add images, or a short video. Up to 40 at a time.</p>
+          </section>
+          <section class="panel" data-panel="tag-rating"><h2>Rating</h2><div id="tag-rating" class="rating"><p class="empty-note">Rating appears here.</p></div></section>
+          <section class="panel" data-panel="tag-field-output" hidden>
+            <div class="panel-head"><h2>General tags</h2><button type="button" class="panel-copy" data-copy="tag-field-output" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="tag-field-output" rows="6" readonly placeholder="Tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="tag-field-categorized" hidden>
+            <div class="panel-head"><h2>Categorized tags</h2><button type="button" class="panel-copy" data-copy="tag-field-categorized" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="tag-field-categorized" rows="6" readonly placeholder="Categorized tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="tag-field-character" hidden>
+            <div class="panel-head"><h2>Character tags</h2><button type="button" class="panel-copy" data-copy="tag-field-character" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="tag-field-character" rows="3" readonly placeholder="Character tags appear here."></textarea>
+          </section>
+          <section class="panel" data-panel="tag-field-list" hidden>
+            <div class="panel-head"><h2>Categorized list</h2><button type="button" class="panel-copy" data-copy="tag-field-list" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="tag-field-list" rows="8" readonly placeholder="The categorized list appears here."></textarea>
+          </section>
+          <section class="panel" data-panel="tag-model">
+            <label class="field">Model<select id="tag-model"></select></label>
+            <p class="microcopy model-note" id="tag-model-note">The first run downloads this model into the models folder.</p>
+            <label class="field">Second model, optional<select id="tag-model-2"></select></label>
+            <details class="accordion">
+              <summary>Thresholds and extra tags</summary>
+              <div class="accordion-body">
+                <label class="field">General tags <span id="tag-general-value">0.35</span><input id="tag-general" type="range" min="0" max="1" step="0.05" value="0.35"></label>
+                <label class="check-item"><input type="checkbox" id="tag-general-mcut"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>MCut for general tags</strong><small>Let the scores pick the cut.</small></span></label>
+                <label class="field">Character tags <span id="tag-character-value">0.85</span><input id="tag-character" type="range" min="0" max="1" step="0.05" value="0.85"></label>
+                <label class="check-item"><input type="checkbox" id="tag-character-mcut"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>MCut for characters</strong><small>Still keeps a 0.15 floor.</small></span></label>
+                <label class="check-item"><input type="checkbox" id="tag-merge"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Merge characters into the string</strong><small>Otherwise they stay in their own box.</small></span></label>
+                <label class="field">Prepend tags<input id="tag-prepend" type="text" placeholder="comma, separated"></label>
+                <label class="field">Append tags<input id="tag-append" type="text" placeholder="comma, separated"></label>
+              </div>
+            </details>
+          </section>
+          <section class="panel" data-panel="tag-prompt">
+            <div class="panel-head"><h2>Prompt</h2><button type="button" class="panel-copy" data-copy="tag-prompt" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="tag-prompt" rows="5" readonly placeholder="Create a prompt from the categorized list."></textarea>
+            <div class="button-row prompt-row"><button type="button" class="button primary compact" id="tag-prompt-btn">Create a prompt</button></div>
+            <details class="accordion"><summary>Prompt settings</summary><div class="accordion-body">
+              <label class="field">Style<select id="tag-style"></select></label>
+              <label class="check-item"><input type="checkbox" id="tag-auto"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Write the prompt after tagging</strong><small>This downloads the prompt model the first time.</small></span></label>
+            </div></details>
+          </section>
+        </div>
+      </div>
+      <div class="playback-dock">
+        <div class="playback-copy"><div class="playback-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><h2 id="tag-status">Ready when you are.</h2><p id="tag-status-detail">Choose a model, add images, then start.</p><div class="progress" id="tag-progress" hidden><i></i></div></div></div>
+        <div class="button-row">
+          <button type="button" class="button secondary compact" id="tag-save" disabled><svg class="icon"><use href="#i-download"/></svg><span>Save zip</span></button>
+          <button type="button" class="button secondary compact" id="tag-folder"><svg class="icon"><use href="#i-folder"/></svg><span>Folder</span></button>
+          <button type="button" class="button secondary compact" id="tag-stop" hidden>Stop</button>
+          <button type="button" class="button primary playback-button" id="tag-start"><span class="play-symbol" aria-hidden="true"></span><span>Start</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-caption" class="page docked" aria-labelledby="caption-heading" hidden>
+      <div class="work-scroll">
+        <header class="page-header"><div><h1 id="caption-heading">Describe the picture.</h1><p class="page-tip" id="caption-tip" data-default="Qwen captioner, local files. The model downloads the first time you caption.">Qwen captioner, local files. The model downloads the first time you caption.</p></div>
+          <div class="layout-actions"><button type="button" class="button secondary compact layout-reset" data-reset-layout="caption" title="Reset this layout" aria-label="Reset this layout"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+        </header>
+        <div class="work-grid">
+          <section class="panel" data-panel="caption-gallery">
+            <div class="panel-head"><h2>Gallery</h2><span id="caption-count" class="count-label">0 images</span></div>
+            <div class="button-row gallery-actions">
+              <button type="button" class="button secondary compact" id="caption-add"><svg class="icon"><use href="#i-plus"/></svg><span>Add images</span></button>
+              <button type="button" class="button secondary compact" id="caption-paste"><span>Paste</span></button>
+              <button type="button" class="button secondary compact" id="caption-link"><svg class="icon"><use href="#i-link"/></svg><span>Link</span></button>
+              <button type="button" class="button secondary compact" id="caption-clear"><svg class="icon"><use href="#i-trash"/></svg><span>Clear</span></button>
+            </div>
+            <div id="caption-gallery" class="gallery" aria-live="polite"></div>
+            <p id="caption-empty" class="empty-note">Add images, or a short video. Up to 40 at a time.</p>
+          </section>
+          <section class="panel" data-panel="caption-output">
+            <div class="panel-head"><h2>Caption</h2><button type="button" class="panel-copy" data-copy="caption-output" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="caption-output" rows="12" readonly placeholder="Captions appear here."></textarea>
+            <p class="microcopy" id="caption-result-status">Choose an image, then caption it.</p>
+          </section>
+          <section class="panel" data-panel="caption-model">
+            <label class="field">Model<select id="caption-model"></select></label>
+            <p class="microcopy model-note" id="caption-model-note">The first Caption downloads this model.</p>
+            <label class="field">Category<select id="caption-prompt"></select></label>
+            <label class="field">Your request<textarea id="caption-request" rows="3" placeholder="Optional: focus on the background, write a product caption, ..."></textarea></label>
+            <label class="field">Temperature <span id="caption-temperature-value">0.60</span><input id="caption-temperature" type="range" min="0" max="2" step="0.05" value="0.60"></label>
+            <label class="field">Output tokens <span id="caption-tokens-value">768</span><input id="caption-tokens" type="range" min="64" max="4096" step="64" value="768"></label>
+          </section>
+          <section class="panel" data-panel="caption-about">
+            <h2>About this model</h2>
+            <p class="microcopy">Qwen3.5 0.8B Picture Captioner. Runs on the GPU when CUDA is available, otherwise on the CPU. Images are resized to fit 768 × 768.</p>
+          </section>
+        </div>
+      </div>
+      <div class="playback-dock">
+        <div class="playback-copy"><div class="playback-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><h2 id="caption-status">Ready when you are.</h2><p id="caption-status-detail">Add images, then caption them.</p><div class="progress" id="caption-progress" hidden><i></i></div></div></div>
+        <div class="button-row">
+          <button type="button" class="button secondary compact" id="caption-save" disabled><svg class="icon"><use href="#i-download"/></svg><span>Save zip</span></button>
+          <button type="button" class="button secondary compact" id="caption-folder"><svg class="icon"><use href="#i-folder"/></svg><span>Folder</span></button>
+          <button type="button" class="button secondary compact" id="caption-stop" hidden>Stop</button>
+          <button type="button" class="button primary playback-button" id="caption-start"><span class="play-symbol" aria-hidden="true"></span><span>Caption</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-ground" class="page docked" aria-labelledby="ground-heading" hidden>
+      <div class="work-scroll">
+        <header class="page-header"><div><h1 id="ground-heading">Point at the words.</h1><p class="page-tip" id="ground-tip" data-default="Caption grounding draws a box around every thing a caption names. One model, local, no upload.">Caption grounding draws a box around every thing a caption names. One model, local, no upload.</p></div>
+          <div class="layout-actions"><button type="button" class="button secondary compact layout-reset" data-reset-layout="ground" title="Reset this layout" aria-label="Reset this layout"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+        </header>
+        <div class="work-grid">
+          <section class="panel" data-panel="ground-viewer" data-span="2">
+            <div class="panel-head">
+              <h2>Grounded caption</h2>
+              <div class="ground-tools">
+                <button type="button" class="button secondary compact ground-toggle" id="ground-boxes" aria-pressed="true" title="Show or hide the boxes over the image"><svg class="icon"><use href="#i-box"/></svg><span>Boxes</span></button>
+                <button type="button" class="button secondary compact ground-toggle" id="ground-labels" aria-pressed="true" title="Show or hide the phrase labels">Labels</button>
+              </div>
+            </div>
+            <div id="ground-stage" class="ground-stage"><p class="empty-note">Add an image, write its caption, then ground it.</p></div>
+            <p class="microcopy" id="ground-stage-note">Boxes are drawn on a 0 to 1000 scale, the way the model answers.</p>
+          </section>
+          <section class="panel" data-panel="ground-gallery">
+            <div class="panel-head"><h2>Gallery</h2><span id="ground-count" class="count-label">0 images</span></div>
+            <div class="button-row gallery-actions">
+              <button type="button" class="button secondary compact" id="ground-add"><svg class="icon"><use href="#i-plus"/></svg><span>Add images</span></button>
+              <button type="button" class="button secondary compact" id="ground-paste"><span>Paste</span></button>
+              <button type="button" class="button secondary compact" id="ground-link"><svg class="icon"><use href="#i-link"/></svg><span>Link</span></button>
+              <button type="button" class="button secondary compact" id="ground-clear"><svg class="icon"><use href="#i-trash"/></svg><span>Clear</span></button>
+            </div>
+            <div id="ground-gallery" class="gallery" aria-live="polite"></div>
+            <p id="ground-empty" class="empty-note">Add images. A caption file beside the image is picked up by itself.</p>
+          </section>
+          <section class="panel" data-panel="ground-caption">
+            <div class="panel-head"><h2>Caption</h2><button type="button" class="panel-copy" data-copy="ground-caption-text" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+            <textarea id="ground-caption-text" rows="8" placeholder="Write or paste the caption for this image. Every thing it names can get a box."></textarea>
+            <div class="button-row ground-caption-actions">
+              <button type="button" class="button secondary compact" id="ground-write"><svg class="icon"><use href="#i-spark"/></svg><span>Write a caption</span></button>
+              <button type="button" class="button primary compact" id="ground-one"><svg class="icon"><use href="#i-box"/></svg><span>Ground this image</span></button>
+            </div>
+            <p class="microcopy" id="ground-caption-note">Edits stay with the image for this session. Boxes are written to the output folder.</p>
+          </section>
+          <section class="panel" data-panel="ground-words">
+            <div class="panel-head"><h2>Words</h2><span id="ground-word-count" class="count-label"></span></div>
+            <div id="ground-words" class="ground-words"><p class="empty-note">The caption appears here, word by word, once an image is grounded.</p></div>
+            <div class="button-row ground-word-actions"><button type="button" class="button secondary compact" id="ground-copy-words" disabled><svg class="icon"><use href="#i-copy"/></svg><span>Copy phrase list</span></button></div>
+          </section>
+          <section class="panel" data-panel="ground-settings">
+            <h2>Grounding</h2>
+            <label class="field">Model<input id="ground-model-name" type="text" readonly value="Ostris Caption Grounding 2B"></label>
+            <p class="microcopy model-note" id="ground-model-note">The model downloads the first time you ground an image.</p>
+            <label class="field">Precision<select id="ground-quantize"></select></label>
+            <label class="field">Image size<select id="ground-edge"></select></label>
+            <label class="field">Output tokens <span id="ground-tokens-value">1024</span><input id="ground-tokens" type="range" min="256" max="2048" step="128" value="1024"></label>
+            <label class="check-item"><input type="checkbox" id="ground-recaption"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Write a fresh caption first</strong><small>The Qwen captioner runs, unloads, then the grounding model takes over.</small></span></label>
+            <label class="check-item"><input type="checkbox" id="ground-refresh"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Ground again</strong><small>Ground images that already have boxes, too.</small></span></label>
+          </section>
+          <section class="panel" data-panel="ground-about">
+            <h2>About this model</h2>
+            <p class="microcopy">Ostris Caption Grounding 2B is a Qwen3.5 2B fine-tune that reads the image and the caption with numbered words, then answers <b>first last x1 y1 x2 y2</b> for every phrase it can point at, on a 0–1000 scale. It runs on the GPU in float16 when it fits, otherwise it is split with the CPU.</p>
+            <p class="microcopy">The text under <b>Words</b> is the same caption, only coloured per phrase. Hover or press a word to light up its box; hover a box to light up its words. <b>Boxes</b> and <b>Labels</b> turn the drawing off without losing the result.</p>
+          </section>
+        </div>
+      </div>
+      <div class="playback-dock">
+        <div class="playback-copy"><div class="playback-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><h2 id="ground-status">Ready when you are.</h2><p id="ground-status-detail">Add images, then ground them.</p><div class="progress" id="ground-progress" hidden><i></i></div></div></div>
+        <div class="button-row">
+          <button type="button" class="button secondary compact" id="ground-save" disabled><svg class="icon"><use href="#i-download"/></svg><span>Save zip</span></button>
+          <button type="button" class="button secondary compact" id="ground-folder"><svg class="icon"><use href="#i-folder"/></svg><span>Folder</span></button>
+          <button type="button" class="button secondary compact" id="ground-stop" hidden>Stop</button>
+          <button type="button" class="button primary playback-button" id="ground-start"><span class="play-symbol" aria-hidden="true"></span><span>Ground all</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-clothes" class="page docked" aria-labelledby="clothes-heading" hidden>
+      <div class="work-scroll">
+        <header class="page-header"><div><h1 id="clothes-heading">Keep the clothes.</h1><p class="page-tip" id="clothes-tip" data-default="Two SegFormer parsers cut the clothing out of a photo. Human photos only; anime gets confused.">Two SegFormer parsers cut the clothing out of a photo. Human photos only; anime gets confused.</p></div>
+          <div class="layout-actions"><button type="button" class="button secondary compact layout-reset" data-reset-layout="clothes" title="Reset this layout" aria-label="Reset this layout"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+        </header>
+        <div class="work-grid">
+          <section class="panel" data-panel="clothes-viewer">
+            <div class="panel-head">
+              <h2 id="clothes-view-title">Result</h2>
+              <div class="segment clothes-views" id="clothes-views" role="tablist" aria-label="Result view">
+                <button type="button" role="tab" data-clothes-view="cutout" aria-selected="true">Cut-out</button>
+                <button type="button" role="tab" data-clothes-view="mask" aria-selected="false">Mask</button>
+                <button type="button" role="tab" data-clothes-view="overlay" aria-selected="false">Overlay</button>
+              </div>
+            </div>
+            <div id="clothes-stage" class="clothes-stage"><p class="empty-note">Add a photo, pick the clothing, then press Segment all.</p></div>
+            <p class="microcopy" id="clothes-stage-note">The cut-out keeps the ticked categories; everything else goes transparent.</p>
+            <div id="clothes-legend" class="clothes-legend"></div>
+          </section>
+          <section class="panel" data-panel="clothes-gallery">
+            <div class="panel-head"><h2>Gallery</h2><span id="clothes-count" class="count-label">0 images</span></div>
+            <div class="button-row gallery-actions">
+              <button type="button" class="button secondary compact" id="clothes-add"><svg class="icon"><use href="#i-plus"/></svg><span>Add images</span></button>
+              <button type="button" class="button secondary compact" id="clothes-paste"><span>Paste</span></button>
+              <button type="button" class="button secondary compact" id="clothes-link"><svg class="icon"><use href="#i-link"/></svg><span>Link</span></button>
+              <button type="button" class="button secondary compact" id="clothes-clear"><svg class="icon"><use href="#i-trash"/></svg><span>Clear</span></button>
+            </div>
+            <div id="clothes-gallery" class="gallery" aria-live="polite"></div>
+            <p id="clothes-empty" class="empty-note">Add a photo of a person. Up to 40 at a time.</p>
+          </section>
+          <section class="panel" data-panel="clothes-categories">
+            <div class="panel-head"><h2>Categories to keep</h2><span id="clothes-cat-count" class="count-label"></span></div>
+            <div class="button-row clothes-cat-actions">
+              <button type="button" class="button secondary compact" id="clothes-pick-clothing">Clothing</button>
+              <button type="button" class="button secondary compact" id="clothes-pick-all">All</button>
+              <button type="button" class="button secondary compact" id="clothes-pick-none">None</button>
+              <button type="button" class="button secondary compact" id="clothes-pick-detected">Detected</button>
+            </div>
+            <div id="clothes-categories" class="clothes-categories"></div>
+            <p class="microcopy" id="clothes-cat-note">Everything that is not ticked becomes transparent. Nothing ticked keeps nothing; Detected fills the clothing it found.</p>
+          </section>
+          <section class="panel" data-panel="clothes-model">
+            <h2>Clothing parser</h2>
+            <label class="field">Model<select id="clothes-model"></select></label>
+            <p class="microcopy model-note" id="clothes-model-note">The first run downloads this model into the models folder.</p>
+            <label class="field">Background<select id="clothes-background">
+              <option value="transparent">Transparent PNG</option>
+              <option value="white">White</option>
+              <option value="black">Black</option>
+              <option value="green">Green</option>
+            </select></label>
+            <label class="field">Max output side <span id="clothes-edge-value">1600 px</span><input id="clothes-edge" type="range" min="512" max="4096" step="16" value="1600"></label>
+            <p class="microcopy">Bigger photos are downscaled before inference. The result keeps that resolution.</p>
+          </section>
+          <section class="panel" data-panel="clothes-about">
+            <h2>About these models</h2>
+            <p class="microcopy"><b>FASHN Human Parser</b> is SegFormer-B4 with 18 fashion classes. <b>SegFormer-B2 Clothes</b> is SegFormer-B2 trained on ATR human parsing. Both are human-photo parsers: on anime they guess, and the guess is often wrong.</p>
+            <p class="microcopy">The mask view shows every category the parser found; the ticked ones are solid. The chips under the image name each colour and its share of the photo.</p>
+            <p class="microcopy">Changing categories after a run re-renders from the saved label map. The network does not run again until you press Segment all.</p>
+          </section>
+        </div>
+      </div>
+      <div class="playback-dock">
+        <div class="playback-copy"><div class="playback-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><h2 id="clothes-status">Ready when you are.</h2><p id="clothes-status-detail">Add human photos, then segment them.</p><div class="progress" id="clothes-progress" hidden><i></i></div></div></div>
+        <div class="button-row">
+          <button type="button" class="button secondary compact" id="clothes-save" disabled><svg class="icon"><use href="#i-download"/></svg><span>Save zip</span></button>
+          <button type="button" class="button secondary compact" id="clothes-folder"><svg class="icon"><use href="#i-folder"/></svg><span>Folder</span></button>
+          <button type="button" class="button secondary compact" id="clothes-stop" hidden>Stop</button>
+          <button type="button" class="button primary playback-button" id="clothes-start"><span class="play-symbol" aria-hidden="true"></span><span>Segment all</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-upscale" class="page docked" aria-labelledby="upscale-heading" hidden>
+      <div class="work-scroll">
+        <header class="page-header upscale-header">
+          <div>
+            <h1 id="upscale-heading">Make it bigger. Keep it real.</h1>
+            <p class="page-tip" id="upscale-tip" data-default="Kandinsky ImageSR 2.0, one step, prompt-free. Native ×1, ×2 and ×4 on your own GPU.">Kandinsky ImageSR 2.0, one step, prompt-free. Native ×1, ×2 and ×4 on your own GPU.</p>
+          </div>
+          <div class="layout-actions upscale-header-actions">
+            <div class="segment upscale-view-tabs" id="upscale-views" role="tablist" aria-label="Upscale workspace">
+              <button type="button" role="tab" data-upscale-view="studio" aria-selected="true"><svg class="icon"><use href="#i-upscale"/></svg><span>Studio</span></button>
+              <button type="button" role="tab" data-upscale-view="workflow" aria-selected="false"><svg class="icon"><use href="#i-workflow"/></svg><span>Workflow</span></button>
+            </div>
+            <button type="button" class="button secondary compact layout-reset" data-reset-layout="upscale" title="Reset this layout" aria-label="Reset this layout"><svg class="icon"><use href="#i-reset"/></svg></button>
+          </div>
+        </header>
+
+        <div id="upscale-studio" class="upscale-view">
+          <div class="work-grid">
+            <section class="panel" data-panel="upscale-stage">
+              <div class="panel-head upscale-stage-head">
+                <h2>Preview</h2>
+                <div class="upscale-stage-tools">
+                  <div class="segment upscale-stage-modes" id="upscale-stage-modes" role="tablist" aria-label="Preview mode">
+                    <button type="button" role="tab" data-stage-mode="compare" aria-selected="true">Compare</button>
+                    <button type="button" role="tab" data-stage-mode="result" aria-selected="false">Result</button>
+                    <button type="button" role="tab" data-stage-mode="source" aria-selected="false">Original</button>
+                  </div>
+                  <button type="button" class="icon-button" id="upscale-zoom-out" title="Zoom out" aria-label="Zoom out"><svg class="icon"><use href="#i-left"/></svg></button>
+                  <button type="button" class="text-button" id="upscale-zoom-fit">Fit</button>
+                  <button type="button" class="icon-button" id="upscale-zoom-in" title="Zoom in" aria-label="Zoom in"><svg class="icon"><use href="#i-right"/></svg></button>
+                </div>
+              </div>
+              <div id="upscale-viewer" class="upscale-viewer" data-mode="compare">
+                <div class="upscale-empty" id="upscale-empty">
+                  <div class="upscale-empty-mark"><svg class="icon"><use href="#i-upscale"/></svg></div>
+                  <h3>Drop an image here</h3>
+                  <p>Or add one below. The first run downloads the 4.2 GB Q8_0 transformer.</p>
+                  <button type="button" class="button primary compact" id="upscale-empty-add"><svg class="icon"><use href="#i-plus"/></svg><span>Add images</span></button>
+                </div>
+                <img id="upscale-source-img" class="upscale-img upscale-source-img" alt="Original" hidden>
+                <div id="upscale-result-wrap" class="upscale-result-wrap" hidden><img id="upscale-result-img" class="upscale-img upscale-result-img" alt="Upscaled result"></div>
+                <button type="button" id="upscale-compare" class="upscale-compare" aria-label="Drag to compare" hidden><i></i><span class="upscale-handle"><svg class="icon"><use href="#i-compare"/></svg></span></button>
+                <span class="upscale-badge upscale-badge-before" id="upscale-badge-before" hidden>Original</span>
+                <span class="upscale-badge upscale-badge-after" id="upscale-badge-after" hidden>Upscaled</span>
+                <div class="upscale-drop" id="upscale-drop" hidden><span>Drop to add</span></div>
+              </div>
+              <div class="upscale-stage-foot">
+                <p class="microcopy" id="upscale-stage-note">Add an image, choose a recipe, then press Upscale all.</p>
+                <span class="upscale-zoom-note" id="upscale-zoom-note">Fit</span>
+              </div>
+            </section>
+
+            <section class="panel" data-panel="upscale-settings">
+              <div class="panel-head"><h2>Recipe</h2><button type="button" class="text-button" id="upscale-reset-recipe">Reset</button></div>
+              <label class="field">Model<select id="upscale-model"></select></label>
+              <p class="microcopy model-note" id="upscale-model-note">The first run downloads 4.2 GB. After that it stays in the models folder.</p>
+              <div class="field">
+                <span>Scale</span>
+                <div class="upscale-scale" id="upscale-scale" role="radiogroup" aria-label="Upscale factor">
+                  <button type="button" data-scale="1" role="radio" aria-checked="false"><b>×1</b><small>Enhance</small></button>
+                  <button type="button" data-scale="2" role="radio" aria-checked="true"><b>×2</b><small>2 times</small></button>
+                  <button type="button" data-scale="4" role="radio" aria-checked="false"><b>×4</b><small>4 times</small></button>
+                </div>
+                <small class="upscale-hint" id="upscale-scale-hint">The result will be 2048 × 2048 px.</small>
+              </div>
+              <label class="field">
+                <span>Creativity <b id="upscale-creativity-value">4</b></span>
+                <input id="upscale-creativity" type="range" min="0" max="8" step="1" value="4">
+                <div class="upscale-legend"><span>Faithful</span><span id="upscale-creativity-name">Balanced</span><span>Inventive</span></div>
+                <small class="upscale-hint" id="upscale-timestep">Flow timestep t = 0.15</small>
+              </label>
+              <div class="field">
+                <span>Presets</span>
+                <div class="upscale-presets" id="upscale-presets"></div>
+              </div>
+              <details class="accordion">
+                <summary>Advanced</summary>
+                <div class="accordion-body">
+                  <label class="field">Tile overlap <span id="upscale-overlap-value">25%</span><input id="upscale-overlap" type="range" min="0" max="0.75" step="0.05" value="0.25"></label>
+                  <label class="field">Tiles at once<select id="upscale-tile-batch"><option value="1">1 · required by the baked model</option></select></label>
+                  <label class="field">Detail polish <span id="upscale-polish-value">0</span><input id="upscale-polish" type="range" min="0" max="100" step="5" value="0"></label>
+                  <label class="field">Format<select id="upscale-format"><option value="png">PNG · lossless</option><option value="webp">WebP · small</option><option value="jpeg">JPEG · smallest</option></select></label>
+                  <label class="field">Quality <span id="upscale-quality-value">95</span><input id="upscale-quality" type="range" min="50" max="100" step="1" value="95"></label>
+                  <label class="field">Max output side<select id="upscale-max-side"><option value="2048">2048 px</option><option value="4096">4096 px</option><option value="8192">8192 px</option></select></label>
+                  <p class="microcopy">PNG keeps the recipe in its metadata. JPEG and WebP trade a little quality for a much smaller file.</p>
+                </div>
+              </details>
+              <div class="upscale-memory" id="upscale-memory">
+                <span class="tiny-dot"></span><span id="upscale-memory-text">Checking the GPU…</span>
+              </div>
+            </section>
+
+            <section class="panel" data-panel="upscale-gallery">
+              <div class="panel-head"><h2>Gallery</h2><span id="upscale-count" class="count-label">0 images</span></div>
+              <div class="button-row gallery-actions">
+                <button type="button" class="button secondary compact" id="upscale-add"><svg class="icon"><use href="#i-plus"/></svg><span>Add images</span></button>
+                <button type="button" class="button secondary compact" id="upscale-paste"><span>Paste</span></button>
+                <button type="button" class="button secondary compact" id="upscale-link"><svg class="icon"><use href="#i-link"/></svg><span>Link</span></button>
+                <button type="button" class="button secondary compact" id="upscale-clear"><svg class="icon"><use href="#i-trash"/></svg><span>Clear</span></button>
+              </div>
+              <div id="upscale-gallery" class="gallery" aria-live="polite"></div>
+              <p id="upscale-empty-note" class="empty-note">Add images, or drop a folder of pictures onto the preview.</p>
+            </section>
+
+            <section class="panel" data-panel="upscale-queue" data-span="2">
+              <div class="panel-head"><h2>Results</h2><span id="upscale-queue-count" class="count-label">Nothing yet</span><button type="button" class="text-button" id="upscale-queue-clear">Clear</button></div>
+              <div id="upscale-queue" class="upscale-queue">
+                <p class="empty-note">Upscaled images appear here with their size and time. Keep the result, or send it back as a new source.</p>
+              </div>
+            </section>
+
+            <section class="panel" data-panel="upscale-about" data-span="2">
+              <h2>About Kandinsky ImageSR 2.0</h2>
+              <div class="upscale-about-grid">
+                <div>
+                  <p class="microcopy">A single-step diffusion super-resolution transformer from Kandinsky Lab. One checkpoint does native-resolution enhancement and 2× or 4× upscaling; there is no prompt and no text encoder. The Q8_0 GGUF is 4.2 GB, the FLUX.1 VAE is 168 MB, and the recipe is kept in the PNG metadata.</p>
+                  <p class="microcopy">Creativity is the flow timestep: 0 stays close to the source, 8 invents the most micro-texture. ×1 is for restoring a soft image at its own size; ×2 and ×4 change the dimensions.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div id="upscale-workflow" class="upscale-view" hidden>
+          <div class="wf-shell">
+            <div class="wf-main">
+              <div class="wf-toolbar">
+                <div class="wf-presets" id="wf-presets"></div>
+                <div class="button-row">
+                  <button type="button" class="button secondary compact" id="wf-fit" aria-pressed="false" title="Scale the graph to fit the board">Fit</button>
+                  <button type="button" class="button secondary compact" id="wf-reset">Reset layout</button>
+                  <button type="button" class="button primary compact" id="wf-run"><svg class="icon"><use href="#i-upscale"/></svg><span>Run workflow</span></button>
+                </div>
+              </div>
+              <div class="wf-board" id="wf-board">
+                <div class="wf-canvas" id="wf-canvas">
+                  <svg id="wf-edges" class="wf-edges" aria-hidden="true"></svg>
+                  <div id="wf-nodes" class="wf-nodes"></div>
+                </div>
+                <span class="wf-hint">Drag a node. Click it to edit. Drag empty canvas to scroll the graph.</span>
+              </div>
+            </div>
+            <aside class="wf-inspector" id="wf-inspector">
+              <div class="wf-inspector-empty"><svg class="icon"><use href="#i-workflow"/></svg><h3>Workflow</h3><p>Click a node to change it. Source → ImageSR → Result, with the recipe in between.</p></div>
+            </aside>
+          </div>
+        </div>
+      </div>
+      <div class="playback-dock">
+        <div class="playback-copy"><div class="playback-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div><h2 id="upscale-status">Ready when you are.</h2><p id="upscale-status-detail">Add an image, choose a recipe, then upscale it.</p><div class="progress" id="upscale-progress" hidden><i></i></div></div></div>
+        <div class="button-row">
+          <button type="button" class="button secondary compact" id="upscale-save" disabled><svg class="icon"><use href="#i-download"/></svg><span>Save zip</span></button>
+          <button type="button" class="button secondary compact" id="upscale-folder"><svg class="icon"><use href="#i-folder"/></svg><span>Folder</span></button>
+          <button type="button" class="button secondary compact" id="upscale-stop" hidden>Stop</button>
+          <button type="button" class="button primary playback-button" id="upscale-start"><span class="play-symbol" aria-hidden="true"></span><span>Upscale all</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-meta" class="page" aria-labelledby="meta-heading" hidden>      <header class="page-header"><div><h1 id="meta-heading">What the image remembers.</h1><p class="page-tip" id="meta-tip" data-default="ComfyUI graphs, A1111 parameters, NovelAI comments. Read straight from the file. No model, no download.">ComfyUI graphs, A1111 parameters, NovelAI comments. Read straight from the file. No model, no download.</p></div>
+        <div class="page-header-actions">
+          <button type="button" class="button secondary compact layout-reset" data-reset-layout="meta" title="Reset this layout" aria-label="Reset this layout"><svg class="icon"><use href="#i-reset"/></svg></button>
+          <button type="button" class="button secondary compact" id="meta-add"><svg class="icon"><use href="#i-image"/></svg><span>Add images</span></button>
+          <button type="button" class="button secondary compact" id="meta-paste"><span>Paste</span></button>
+          <button type="button" class="button secondary compact" id="meta-link"><svg class="icon"><use href="#i-link"/></svg><span>Link</span></button>
+        </div>
+      </header>
+      <div class="work-grid meta-grid">
+        <section class="panel" data-panel="meta-images">
+          <div class="panel-head"><h2>Images</h2><span id="meta-count" class="count-label">0 images</span><button type="button" class="text-button" id="meta-clear">Clear</button></div>
+          <div id="meta-gallery" class="gallery"></div>
+          <p id="meta-empty" class="empty-note">PNG or WebP from ComfyUI works best.</p>
+        </section>
+
+        <section class="panel" data-panel="meta-preview">
+          <div class="panel-head"><h2>Preview</h2><span id="meta-badge" class="comfy-badge" hidden></span></div>
+          <div id="meta-stage" class="comfy-stage" role="button" tabindex="0" aria-label="Open the full preview"><p class="empty-note">Pick an image to review it here.</p></div>
+          <p class="microcopy" id="meta-stage-note"></p>
+        </section>
+
+        <section class="panel" data-panel="meta-glance">
+          <div class="panel-head"><h2>At a glance</h2><button type="button" class="panel-copy" data-copy-value-from="meta-glance" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+          <dl id="meta-glance" class="comfy-kv"></dl>
+        </section>
+
+        <section class="panel" data-panel="meta-sampling">
+          <div class="panel-head"><h2>Sampling</h2><button type="button" class="panel-copy" data-copy-value-from="meta-sampling" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+          <dl id="meta-sampling" class="comfy-kv"></dl>
+          <p class="microcopy" id="meta-sampling-note"></p>
+        </section>
+
+        <section class="panel" data-panel="meta-prompts">
+          <div class="panel-head"><h2>Prompts</h2><span id="meta-prompt-source" class="count-label"></span></div>
+          <div class="output-block"><header><h3>Positive</h3><button type="button" class="panel-copy" data-copy-text title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></header><textarea id="meta-positive" rows="7" readonly placeholder="The positive prompt appears here."></textarea></div>
+          <div class="output-block"><header><h3>Negative</h3><button type="button" class="panel-copy" data-copy-text title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></header><textarea id="meta-negative" rows="5" readonly placeholder="The negative prompt appears here."></textarea></div>
+        </section>
+
+        <section class="panel" data-panel="meta-models">
+          <div class="panel-head"><h2>Models</h2><button type="button" class="panel-copy" data-copy-value-from="meta-models" title="Copy" aria-label="Copy"><svg class="icon"><use href="#i-copy"/></svg></button></div>
+          <div id="meta-models" class="comfy-list"></div>
+        </section>
+
+        <section class="panel" data-panel="meta-loras">
+          <div class="panel-head"><h2>LoRAs</h2><label class="check-item comfy-switch"><input type="checkbox" id="meta-only-active"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Active only</strong></span></label><span id="meta-lora-count" class="count-label"></span></div>
+          <div id="meta-loras" class="comfy-list"></div>
+        </section>
+
+        <section class="panel" data-panel="meta-nodes">
+          <div class="panel-head"><h2>Nodes</h2><span id="meta-node-count" class="count-label"></span></div>
+          <label class="field comfy-filter"><span class="sr-only">Filter nodes</span><input id="meta-node-filter" type="search" placeholder="Filter by id, class, title, group…" autocomplete="off" spellcheck="false"></label>
+          <div id="meta-nodes" class="comfy-nodes"><p class="empty-note">Every node in the canvas appears here.</p></div>
+        </section>
+
+        <section class="panel" data-panel="meta-workflow">
+          <div class="panel-head"><h2>Workflow</h2><span id="meta-json-count" class="count-label"></span></div>
+          <div class="comfy-toolbar">
+            <div class="segment comfy-segment" id="meta-json-tabs" role="tablist">
+              <button type="button" role="tab" data-json="workflow" aria-selected="true">Canvas graph</button>
+              <button type="button" role="tab" data-json="prompt" aria-selected="false">API prompt</button>
+            </div>
+            <div class="button-row">
+              <button type="button" class="button secondary compact" id="meta-json-copy"><svg class="icon"><use href="#i-copy"/></svg><span>Copy</span></button>
+              <button type="button" class="button secondary compact" id="meta-json-save"><svg class="icon"><use href="#i-download"/></svg><span>Save .json</span></button>
+            </div>
+          </div>
+          <textarea id="meta-json" rows="14" data-fixed-height="1" readonly placeholder="The full graph appears here, loadable in ComfyUI."></textarea>
+        </section>
+      </div>
+    </section>
+
+    <section id="page-history" class="page" aria-labelledby="history-heading" hidden>
+      <header class="page-header"><div><h1 id="history-heading">Everything you tagged.</h1><p class="page-tip" id="history-tip" data-default="Every image from your previous runs, with its tags and captions. Read-only, on purpose.">Every image from your previous runs, with its tags and captions. Read-only, on purpose.</p></div>
+        <div class="layout-actions"><button type="button" class="button secondary compact layout-reset" data-reset-layout="history" title="Reset this layout" aria-label="Reset this layout"><svg class="icon"><use href="#i-reset"/></svg></button></div>
+      </header>
+      <div class="work-grid history-grid">
+        <section class="panel" data-panel="history-gallery">
+          <div class="panel-head"><h2>History</h2><span id="history-count" class="count-label">0 images</span></div>
+          <div class="history-toolbar">
+            <label class="field history-search"><span class="sr-only">Search history</span><input id="history-search" type="search" placeholder="Search files, tags, captions…" autocomplete="off" spellcheck="false"></label>
+            <label class="field inline-field history-filter"><span>Show</span><select id="history-filter"><option value="all">Everything</option><option value="pixai">PixAI</option><option value="wd">WD</option><option value="caption">Caption</option><option value="ground">Grounding</option><option value="clothes">Clothing</option><option value="upscale">Upscale</option></select></label>
+            <button type="button" class="button secondary compact" id="history-refresh"><svg class="icon"><use href="#i-reset"/></svg><span>Refresh</span></button>
+          </div>
+          <div id="history-gallery" class="gallery history-gallery" aria-live="polite"></div>
+          <p id="history-empty" class="empty-note">No runs yet. Tag an image on PixAI or WD, and it will appear here.</p>
+          <div class="history-more"><button type="button" class="button secondary compact" id="history-more" hidden><span>Load more</span></button></div>
+        </section>
+        <section class="panel" data-panel="history-detail">
+          <div class="panel-head"><h2>Selected result</h2><button type="button" class="text-button" id="history-copy" disabled>Copy tags</button></div>
+          <div id="history-detail" class="history-detail"><p class="empty-note">Choose an image to see its result.</p></div>
+          <div class="button-row history-actions">
+            <button type="button" class="button secondary compact" id="history-save-image" disabled><svg class="icon"><use href="#i-download"/></svg><span>Save image</span></button>
+            <button type="button" class="button secondary compact" id="history-save-zip" disabled><svg class="icon"><use href="#i-download"/></svg><span>Save zip</span></button>
+            <button type="button" class="button secondary compact" id="history-folder" disabled><svg class="icon"><use href="#i-folder"/></svg><span>Folder</span></button>
+          </div>
+        </section>
+        <section class="panel" data-panel="history-stats">
+          <h2>At a glance</h2>
+          <div id="history-stats" class="history-stats"><p class="empty-note">The numbers appear after a run.</p></div>
+        </section>
+        <section class="panel" data-panel="history-runs">
+          <div class="panel-head"><h2>Runs</h2><span id="history-run-count" class="count-label">0 runs</span></div>
+          <div id="history-runs" class="history-runs"><p class="empty-note">Each run is kept here, with its folder.</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="page-settings" class="page" aria-labelledby="settings-heading" hidden>
+      <header class="page-header"><div><h1 id="settings-heading">Make the room yours.</h1><p class="page-tip" id="settings-tip" data-default="Colors, tabs, panels, wallpaper, and the local server. Everything saves itself.">Colors, tabs, panels, wallpaper, and the local server. Everything saves itself.</p></div></header>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Color</h2><p>Buttons, focus, selection, and the quiet parts of the room.</p></div><div class="setting-body">
+        <fieldset class="color-options" id="color-options"><legend class="sr-only">App color</legend></fieldset>
+        <div class="custom-color">
+          <label class="color-chip" title="Pick any color"><input type="color" id="custom-color" value="#c71585" aria-label="Pick a custom color"><span class="color-chip-preview" id="custom-color-preview"></span></label>
+          <label class="field inline-field"><span>HEX</span><input id="color-hex" type="text" maxlength="7" spellcheck="false" placeholder="#c71585"></label>
+          <label class="field inline-field"><span>RGB</span><input id="color-rgb" type="text" spellcheck="false" placeholder="199, 21, 133"></label>
+        </div>
+      </div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Appearance</h2><p>Light, dark, or whatever Windows is doing.</p></div><div class="setting-body"><fieldset class="theme-options"><legend class="sr-only">Appearance</legend><label><input type="radio" name="theme" value="light"><span><svg class="icon"><use href="#i-sun"/></svg>Light</span></label><label><input type="radio" name="theme" value="dark" checked><span><svg class="icon"><use href="#i-moon"/></svg>Dark</span></label><label><input type="radio" name="theme" value="system"><span><svg class="icon"><use href="#i-monitor"/></svg>System</span></label></fieldset></div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Tabs &amp; panels</h2><p>Vertical or horizontal. Drag a tab to reorder it, or into the other sidebar. Use the collapse button in a sidebar header to hide it.</p></div><div class="setting-body">
+        <fieldset class="theme-options tab-layout-options" id="tab-layout-options"><legend class="sr-only">Tab layout</legend><label><input type="radio" name="tab_layout" value="vertical" checked><span>Vertical</span></label><label><input type="radio" name="tab_layout" value="horizontal"><span>Horizontal</span></label></fieldset>
+        <label class="field inline-field startup-tab-field"><span>Default tab</span><select id="default-tab"></select></label>
+        <p class="microcopy">Opens when MultiTagger starts or the page reloads. Pick a specific tab, or follow the first tab in your main sidebar.</p>
+        <p class="microcopy">Both sidebars stay open in vertical mode. In horizontal mode the right sidebar is the drop target. Drag a tab there, or use the small arrow on any tab. The arrow on a panel folds it while it keeps working. The thin edge handles bring a hidden sidebar or the tab bar back.</p>
+        <label class="check-item"><input type="checkbox" id="layout-editing"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Let me move, resize, and pin panels</strong><small>Use the grip, the pin, and the corner handle. Right-click a panel for more.</small></span></label>
+        <div class="button-row settings-buttons"><button type="button" class="button secondary compact" id="reset-tab-order"><svg class="icon"><use href="#i-reset"/></svg><span>Reset tab order</span></button><button type="button" class="button secondary compact" id="reset-all-layouts"><svg class="icon"><use href="#i-reset"/></svg><span>Reset all layouts</span></button></div>
+      </div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Motion</h2><p>Pick a page animation, let the app mix them at random, or let Windows decide. Reduced keeps things still.</p></div><div class="setting-body"><label class="field inline-field"><span>Animation</span><select id="motion-select"><option value="system">Follow Windows</option><option value="full">Full motion · random mix</option><optgroup label="Animations"><option value="rise">Rise</option><option value="slide">Slide</option><option value="pop">Pop</option><option value="blur">Blur</option><option value="zoom">Zoom</option><option value="flip">Flip</option><option value="swing">Swing</option><option value="fade">Fade</option><option value="drift">Drift</option></optgroup><option value="reduced">Reduced motion</option></select></label></div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Wallpaper</h2><p>Put something behind the room. Panels can stay readable with a little transparency.</p></div><div class="setting-body">
+        <div class="font-row"><div><strong id="wallpaper-name">No wallpaper</strong><small id="wallpaper-note">JPG, PNG, WebP, BMP, GIF, or AVIF.</small></div><div class="button-row"><button type="button" class="button secondary compact" id="wallpaper-pick"><svg class="icon"><use href="#i-image"/></svg><span>Choose image</span></button><button type="button" class="button secondary compact" id="wallpaper-clear" disabled><span>Remove</span></button></div></div>
+        <label class="field inline-field"><span>Fit</span><select id="wallpaper-fit"><option value="cover">Fill</option><option value="contain">Fit</option><option value="stretch">Stretch</option><option value="tile">Tile</option><option value="center">Center</option></select></label>
+        <label class="field">Blur <span id="wallpaper-blur-value">0</span><input id="wallpaper-blur" type="range" min="0" max="40" step="1" value="0"></label>
+        <label class="field">Dim <span id="wallpaper-dim-value">20</span><input id="wallpaper-dim" type="range" min="0" max="90" step="1" value="20"></label>
+        <label class="check-item"><input type="checkbox" id="wallpaper-auto-color"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Match the app color to the wallpaper</strong><small>The accent color is sampled from the image.</small></span></label>
+      </div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Transparency</h2><p>Let the wallpaper show through panels and tabs. 0 keeps everything solid.</p></div><div class="setting-body">
+        <label class="field">Panels <span id="transparency-value">0</span><input id="transparency" type="range" min="0" max="100" step="1" value="0"></label>
+        <label class="field">Tabs <span id="tab-transparency-value">0</span><input id="tab-transparency" type="range" min="0" max="100" step="1" value="0"></label>
+      </div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Font</h2><p>Use your own font for the whole window.</p></div><div class="setting-body"><div class="font-row"><div><strong id="font-name">Courier New (default)</strong><small id="font-note">TTF, OTF, WOFF, or WOFF2.</small></div><div class="button-row"><button type="button" class="button secondary compact" id="font-pick"><svg class="icon"><use href="#i-plus"/></svg><span>Choose font</span></button><button type="button" class="button secondary compact" id="font-clear" disabled><span>Use default</span></button></div></div></div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Tips</h2><p>The little notes under each page title. They rotate every 10–20 seconds.</p></div><div class="setting-body"><label class="check-item"><input type="checkbox" id="tips-enabled"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Show rotating tips</strong><small>Turn this off for the plain descriptions.</small></span></label></div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Local server</h2><p>Open MultiTagger in a browser, or on your phone over the same network.</p></div><div class="setting-body">
+        <label class="check-item"><input type="checkbox" id="browser-only"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Open in the browser next time</strong><small>Skips the WebView2 window and starts the local server instead. Takes effect on the next launch.</small></span></label>
+        <label class="check-item"><input type="checkbox" id="open-browser" checked><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Open the browser automatically</strong><small>When MultiTagger runs in browser mode, launch your default browser at the local address. Turn this off to start the server quietly and open the address yourself.</small></span></label>
+        <label class="check-item"><input type="checkbox" id="server-enabled"><span class="check-box" aria-hidden="true"></span><span class="check-copy"><strong>Serve the app on this network</strong><small>Runs while MultiTagger is open. Anyone who can reach the port can use it.</small></span></label>
+        <div class="server-row"><label class="field inline-field"><span>Port</span><input id="server-port" type="number" min="1024" max="65535" step="1" value="8765"></label><button type="button" class="button secondary compact" id="server-apply"><span>Apply</span></button></div>
+        <p class="microcopy" id="server-status">The server is off.</p>
+        <div class="server-urls" id="server-urls"></div>
+        <p class="microcopy">If Windows Firewall asks, allow it on private networks. The server only runs while MultiTagger is open. Command line: <b>--browser</b> runs in browser mode now, <b>--serve</b> or <b>--no-browser</b> serves without opening a browser, <b>--port 8765</b> picks the port, <b>--window</b> forces the app window.</p>
+      </div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>Follow</h2><p>Models, experiments, and the code behind them.</p></div><div class="setting-body"><div class="account-links"><button type="button" class="account-link" data-account="huggingface"><svg class="icon"><use href="#i-hf"/></svg><span><strong>Hugging Face</strong><small>@Werli</small></span></button><button type="button" class="account-link" data-account="github"><svg class="icon solid"><use href="#i-github"/></svg><span><strong>GitHub</strong><small>@Werlidev</small></span></button></div></div></div>
+
+      <div class="settings-section"><div class="setting-intro"><h2>About this PC</h2><p>Models are not fetched until Start. Prompt weights wait for Create a prompt.</p></div><div class="setting-body">
+        <p class="path-line" id="models-path"></p>
+        <dl class="pc-grid" id="pc-grid"></dl>
+        <div class="vram-row"><span>VRAM</span><span class="vram-track"><i id="vram-bar"></i></span><span id="vram-label">—</span></div>
+        <div class="button-row"><button type="button" class="button secondary compact" id="open-models"><svg class="icon"><use href="#i-folder"/></svg><span>Open models</span></button><button type="button" class="button secondary compact" id="open-outputs"><svg class="icon"><use href="#i-folder"/></svg><span>Open outputs</span></button><button type="button" class="button secondary compact" id="refresh-gpu"><svg class="icon"><use href="#i-reset"/></svg><span>Refresh</span></button></div>
+        <p class="microcopy" id="gpu-note">Checking the GPU…</p>
+      </div></div>
+
+      <div class="settings-footer"><svg class="icon"><use href="#i-check"/></svg>Changes save automatically inside:<b>.\.settings.</b></div>
+    </section>
+  </main>
+
+  <!-- Right rail. Open in both layouts as a drop target; it shares the window with the left sidebar in vertical mode. -->
+  <aside class="sidebar sidebar-right" id="sidebar-right" aria-label="More tabs">
+    <div class="sidebar-right-head">
+      <div class="brand sidebar-right-brand"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-layers"/></svg></span><span class="brand-name">More</span></div>
+      <button type="button" class="icon-button chrome-hide" data-toggle-chrome="right" aria-pressed="false" aria-label="Hide right sidebar" title="Hide right sidebar"><svg class="icon"><use href="#i-right"/></svg></button>
+    </div>
+    <nav id="right-tabs" aria-label="More navigation"></nav>
+    <div class="right-drop-hint" id="right-drop-hint"><svg class="icon"><use href="#i-grip"/></svg><span>Drag a tab here, or use the arrow on any tab.</span></div>
+  </aside>
+</div>
+
+<button type="button" class="reveal-edge reveal-edge-left" data-reveal-chrome="left" hidden aria-label="Show left sidebar" title="Show left sidebar"><svg class="icon"><use href="#i-right"/></svg></button>
+<button type="button" class="reveal-edge reveal-edge-right" data-reveal-chrome="right" hidden aria-label="Show right sidebar" title="Show right sidebar"><svg class="icon"><use href="#i-left"/></svg></button>
+<button type="button" class="reveal-edge reveal-edge-top" data-reveal-chrome="tabbar" hidden aria-label="Show tab bar" title="Show tab bar"><svg class="icon"><use href="#i-down"/></svg></button>
+
+<div id="find-bar" class="find-bar" hidden role="search">
+  <div class="find-row">
+    <svg class="icon"><use href="#i-search"/></svg>
+    <input id="find-input" type="search" placeholder="Find in outputs and captions…" autocomplete="off" spellcheck="false" aria-label="Find in outputs and captions">
+    <span id="find-count" class="find-count">0/0</span>
+    <button type="button" class="icon-button" id="find-prev" aria-label="Previous match"><svg class="icon"><use href="#i-up"/></svg></button>
+    <button type="button" class="icon-button" id="find-next" aria-label="Next match"><svg class="icon"><use href="#i-down"/></svg></button>
+    <button type="button" class="icon-button" id="find-close" aria-label="Close search"><svg class="icon"><use href="#i-close"/></svg></button>
+  </div>
+  <div id="find-results" class="find-results"></div>
+</div>
+
+<div id="panel-menu" class="context-menu" hidden role="menu" aria-label="Panel options">
+  <button type="button" data-menu="pin" role="menuitem">Pin panel in place</button>
+  <button type="button" data-menu="up" role="menuitem">Move up</button>
+  <button type="button" data-menu="down" role="menuitem">Move down</button>
+  <button type="button" data-menu="span" role="menuitem">Toggle wide</button>
+  <button type="button" data-menu="height" role="menuitem">Reset height</button>
+  <hr>
+  <button type="button" data-menu="reset" role="menuitem">Reset this layout</button>
+</div>
+
+<dialog id="preview-dialog" class="preview-dialog" aria-labelledby="preview-name">
+  <div class="preview-shell">
+    <div class="preview-stage">
+      <button type="button" class="preview-arrow prev" id="preview-prev" aria-label="Previous image"><svg class="icon"><use href="#i-left"/></svg></button>
+      <img id="preview-image" alt="">
+      <button type="button" class="preview-arrow next" id="preview-next" aria-label="Next image"><svg class="icon"><use href="#i-right"/></svg></button>
+      <div class="preview-loading" id="preview-loading">Loading…</div>
+    </div>
+    <aside class="preview-info">
+      <button type="button" class="icon-button preview-close" id="preview-close" aria-label="Close preview"><svg class="icon"><use href="#i-close"/></svg></button>
+      <h2 id="preview-name">Image</h2>
+      <p class="preview-counter" id="preview-counter"></p>
+      <dl id="preview-meta"></dl>
+      <div id="preview-tags"></div>
+    </aside>
+  </div>
+</dialog>
+<dialog id="link-dialog" class="link-dialog" aria-labelledby="link-title">
+  <div class="dialog-inner">
+    <button type="button" class="icon-button dialog-close" id="link-close" aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    <h2 id="link-title">Add image links</h2>
+    <p>One http or https link per line. The image downloads into the imports folder.</p>
+    <label class="field">Links<textarea id="link-input" rows="4" placeholder="https://example.com/image.png"></textarea></label>
+    <p class="link-status" id="link-status" role="status" aria-live="polite"></p>
+    <div class="button-row link-actions"><button type="button" class="button secondary compact" id="link-cancel">Cancel</button><button type="button" class="button primary compact" id="link-submit">Add links</button></div>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden><svg class="icon"><use href="#i-check"/></svg><span></span></div>
+<div class="resize-handle n" data-resize="n"></div>
+<div class="resize-handle s" data-resize="s"></div>
+<div class="resize-handle w" data-resize="w"></div>
+<div class="resize-handle e" data-resize="e"></div>
+<div class="resize-handle sw" data-resize="sw"></div>
+<div class="resize-handle se" data-resize="se"></div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Browser and phone mode.
+fastapi>=0.115
+uvicorn>=0.30
+pywebview>=5.3
+huggingface_hub>=1.33
+pillow
+numpy==1.26.4
+pandas==2.2.3
+opencv-python-headless==4.10.0.84
+requests
+# Qwen3.5 picture captioner and tag-to-prompt writer.
+transformers==5.16.1
+safetensors
+tokenizers
+# Lets the 2B grounding model split between the GPU and the CPU on small cards.
+accelerate>=1.2
+# Used once to patch the PixAI v1.0 model from ONNX IR 10 to IR 9 for ONNX Runtime 1.17.
+onnx>=1.16
+protobuf
+# Kandinsky ImageSR 2.0; the loader itself is vendored in vendor/kandinsky_image_sr.
+diffusers==0.43.0
+gguf==0.19.0
+# CUDA 11.8 build. Matches torch==2.7.0+cu118.
+# Newer onnxruntime-gpu wheels need CUDA 12, you can use another.
+# The CUDA runtime DLLs come from torch; install it from the PyTorch cu118 index (see README, GPU).
+onnxruntime-gpu==1.17.1
+# ONNX Runtime 1.17 imports cudnn64_8; torch 2.7 ships cuDNN 9, so cuDNN 8 comes from here.
+nvidia-cudnn-cu11==8.9.5.29
+pyinstaller>=6.11
