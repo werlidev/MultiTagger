@@ -2,9 +2,7 @@
   <img src="./assets/readme/hero.svg" width="100%" alt="MultiTagger: Tag it. Caption it. Keep it. Locally.">
 </p>
 
-A desktop app that runs local models: taggers, a captioner, a caption grounder, two clothing parsers, an upscaler, and a reader for whatever metadata a generator baked into the file. There'll be more features in the future.
-
-The models download from Hugging Face the first time a tab needs them and stay in `models\` after that. Images, captions, tags, and boxes live in your own folders. Locally.
+A desktop app that runs local models: taggers, a captioner, a caption grounder, two clothing parsers, an upscaler, and a reader for whatever metadata a generator baked into the file. There'll be more features in the future. The models download from Hugging Face the first time a tab needs them and stay in `models\` after that. Images, captions, tags, and boxes live in your own folders.
 
 ## Every tab at a glance
 
@@ -19,14 +17,6 @@ The models download from Hugging Face the first time a tab needs them and stay i
 | **Metadata** | Reads ComfyUI, A1111, NovelAI, and InvokeAI metadata, no model needed | none |
 | **History** | Read-only browser for every image in previous runs | none |
 | **Settings** | Themes, layout, wallpaper, fonts, motion, default tab, local server | none |
----
-* `PixAI Tagger v1.0`, `SmilingWolf`'s v2 and v3 families plus deepghs' `IdolSankaku EVA02` and `SwinV2` taggers. 
-* Caption with `Qwen3.5 0.8B Picture Captioner`, in two fine-tunes. 
-* **Grounding** uses Ostris Caption Grounding 2B reads an image and a caption together and answers with a box for every phrase it can point at. It can use two SegFormer human parsers split a photo into categories. Tick the ones you want to keep and everything else goes transparent, or lands on white, black, or green.
-* Can use `Kandinsky ImageSR 2.0`, **Q8_0 GGUF**, at ×1, ×2, or ×4. No prompt, no text encoder, one pass. Presets cover **faithful**, **balanced*, **portrait**, **text safe**, **texture**, and **max*, with controls for creativity, detail polish, tile overlap, output format, and a maximum side of up to 8192 px. Big images are processed in overlapping tiles. This one needs an NVIDIA GPU with CUDA.
-* **Metadata** reads PNG and WebP files and shows what the generator left inside: ComfyUI canvas graphs and API prompts, A1111 parameters, NovelAI comments, InvokeAI metadata...
-* Every finished run shows up in **History** as an image card. Search across file names, tags, and captions, filter by tab, and pick a result to read its output or copy its tags. Save image, Save zip, and Folder are one click away.
-* **Settings** are settings. You can use use it to set a color for the entire app + background image. There are many useful features there.
 
 ## What you need
 
