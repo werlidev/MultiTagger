@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">MultiTagger: Tag it. Caption it. Keep it. Locally.</title>
+  <desc id="hero-desc">Dark plum title card for MultiTagger. A tag board on the right shows real PixAI output: 1girl, animal ears, fox ears, brown hair, twintails, red coat, angelina (arknights), fox girl, high collar, blush, arknights, arknights: endfield, off shoulder.</desc>
+  <defs>
+    <linearGradient id="berry" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bc4696"/>
+      <stop offset="1" stop-color="#58206c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="#22121f"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="418.5" rx="27.25" fill="none" stroke="#3b2037" stroke-width="1.5"/>
+  <g id="brand-tile" transform="translate(64 46)">
+    <rect width="58" height="58" rx="14" fill="url(#berry)"/>
+    <g transform="translate(11.2 11.2) scale(1.48)" fill="none" stroke="#ffe8f5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12l7.5 7.5v6A2.5 2.5 0 0 1 17 20H6.5A2.5 2.5 0 0 1 4 17.5v-11Z"/>
+      <path d="M8 4v6.5L11 13l3-2.5V4"/>
+      <circle cx="8.2" cy="15.6" r="1.1" fill="#ffe8f5" stroke="none"/>
+    </g>
+  </g>
+  <g id="title-block" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+    <text x="140" y="70" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" letter-spacing="2.4" fill="#a88eaa">WINDOWS DESKTOP APP</text>
+    <text x="140" y="94" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="17" letter-spacing="2.4" fill="#a88eaa">LOCAL MODELS</text>
+    <text x="61" y="192" font-size="86" font-weight="700" letter-spacing="-2.5" fill="#f0e2ee">MultiTagger</text>
+    <text x="66" y="238" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="24" font-weight="600" fill="#df77b8">Tag it. Caption it. Keep it. Locally.</text>
+    <text x="66" y="284" font-size="20.5" fill="#c1a4be">Local models for tags, captions, boxes, clothing</text>
+    <text x="66" y="313" font-size="20.5" fill="#c1a4be">cut-outs, upscales, and image metadata.</text>
+  </g>
+  <g id="tag-board">
+    <rect x="656" y="44" width="480" height="344" rx="20" fill="#2a1526" stroke="#563151" stroke-width="1.5"/>
+    <text x="678" y="82" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#f0e2ee">Combined tags</text>
+    <text x="1114" y="81" text-anchor="end" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#a88eaa">PixAI v1.0 · 4 images</text>
+    <line x1="678" y1="98" x2="1114" y2="98" stroke="#45223f" stroke-width="1.5"/>
+    <g>
+      <rect x="678.0" y="112.0" width="80.0" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="691.0" y="135.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="54.0" lengthAdjust="spacing">1girl</text>
+    </g>
+    <g>
+      <rect x="766.0" y="112.0" width="69.2" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="779.0" y="135.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="43.2" lengthAdjust="spacing">solo</text>
+    </g>
+    <g>
+      <rect x="843.2" y="112.0" width="144.8" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="856.2" y="135.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="118.8" lengthAdjust="spacing">animal ears</text>
+    </g>
+    <g>
+      <rect x="996.0" y="112.0" width="112.4" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="1009.0" y="135.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="86.4" lengthAdjust="spacing">fox ears</text>
+    </g>
+    <g>
+      <rect x="678.0" y="157.0" width="134.0" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="691.0" y="180.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="108.0" lengthAdjust="spacing">brown hair</text>
+    </g>
+    <g>
+      <rect x="820.0" y="157.0" width="123.2" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="833.0" y="180.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="97.2" lengthAdjust="spacing">twintails</text>
+    </g>
+    <g>
+      <rect x="951.2" y="157.0" width="112.4" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="964.2" y="180.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="86.4" lengthAdjust="spacing">red coat</text>
+    </g>
+    <g>
+      <rect x="678.0" y="202.0" width="242.0" height="36.0" rx="18" fill="#3a2a1a" stroke="#7d5a2b" stroke-width="1.2"/>
+      <text x="691.0" y="225.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f4cd8a" textLength="216.0" lengthAdjust="spacing">angelina (arknights)</text>
+    </g>
+    <g>
+      <rect x="928.0" y="202.0" width="112.4" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="941.0" y="225.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="86.4" lengthAdjust="spacing">fox girl</text>
+    </g>
+    <g>
+      <rect x="678.0" y="247.0" width="144.8" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="691.0" y="270.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="118.8" lengthAdjust="spacing">high collar</text>
+    </g>
+    <g>
+      <rect x="830.8" y="247.0" width="80.0" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="843.8" y="270.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="54.0" lengthAdjust="spacing">blush</text>
+    </g>
+    <g>
+      <rect x="918.8" y="247.0" width="123.2" height="36.0" rx="18" fill="#1c3433" stroke="#2f6b64" stroke-width="1.2"/>
+      <text x="931.8" y="270.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#8fe0d2" textLength="97.2" lengthAdjust="spacing">arknights</text>
+    </g>
+    <g>
+      <rect x="678.0" y="292.0" width="231.2" height="36.0" rx="18" fill="#1c3433" stroke="#2f6b64" stroke-width="1.2"/>
+      <text x="691.0" y="315.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#8fe0d2" textLength="205.2" lengthAdjust="spacing">arknights: endfield</text>
+    </g>
+    <g>
+      <rect x="917.2" y="292.0" width="155.6" height="36.0" rx="18" fill="#3b1f37" stroke="#7a3c6c" stroke-width="1.2"/>
+      <text x="930.2" y="315.6" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="18" fill="#f3b3d9" textLength="129.6" lengthAdjust="spacing">off shoulder</text>
+    </g>
+    <circle cx="683" cy="353" r="5" fill="#f3b3d9"/>
+    <text x="696" y="358" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#a88eaa">general</text>
+    <circle cx="788.1" cy="353" r="5" fill="#f4cd8a"/>
+    <text x="801.1" y="358" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#a88eaa">character</text>
+    <circle cx="911.8000000000001" cy="353" r="5" fill="#8fe0d2"/>
+    <text x="924.8000000000001" y="358" font-family="ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, 'DejaVu Sans Mono', monospace" font-size="16" fill="#a88eaa">copyright / IP</text>
+  </g>
+</svg>
